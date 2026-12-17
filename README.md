@@ -2,7 +2,7 @@
 
 RAG based Q&A app. You upload documents (pdf/txt/md), they get chunked + embedded into Chroma, and when you ask a question the relevant chunks are pulled out and sent to Claude along with the question. Answers stream back to the UI with citations to the source chunks.
 
-**Stack:** React (Vite), Node.js, Express, LangChain, ChromaDB, Claude API
+**Stack:** React (Vite), Node.js, Express, LangChain, ChromaDB, Claude API (Gemini also supported)
 
 ## How it works
 
@@ -22,11 +22,13 @@ Model is told to only answer from the given context and to cite `[n]`, so if the
 
 ## Running locally
 
-Need Node 20+ and an Anthropic API key.
+Need Node 20+ and an API key for the LLM. Set `LLM_PROVIDER` in `.env`:
+- `claude` - Anthropic API key
+- `gemini` - Google AI Studio key (has a free tier, good for local dev)
 
 ```bash
 cd server
-cp .env.example .env   # put your ANTHROPIC_API_KEY here
+cp .env.example .env   # add your API key
 npm install
 
 # terminal 1 - vector db (or `docker compose up -d` if you have docker)
@@ -54,7 +56,7 @@ First upload will take a few seconds extra since the embedding model gets downlo
 
 ## Config
 
-See `server/.env.example`. Main ones are `CHUNK_SIZE`, `CHUNK_OVERLAP` and `TOP_K` if you want to play with retrieval.
+See `server/.env.example`. `LLM_PROVIDER` switches between Claude and Gemini. Other useful ones are `CHUNK_SIZE`, `CHUNK_OVERLAP` and `TOP_K` if you want to play with retrieval.
 
 ## Folder structure
 

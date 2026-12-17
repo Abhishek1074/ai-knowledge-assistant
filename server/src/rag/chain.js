@@ -1,4 +1,5 @@
 import { ChatAnthropic } from "@langchain/anthropic";
+import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { StringOutputParser } from "@langchain/core/output_parsers";
 import { config } from "../config.js";
@@ -6,16 +7,28 @@ import { search } from "./vectorStore.js";
 
 let chain;
 
-// lazy init so the server can boot without an API key
-function getChain() {
-  if (!chain) {
-    const model = new ChatAnthropic({
+function createModel() {
+  if (config.llmProvider === "claude") {
+    return new ChatAnthropic({
       apiKey: config.anthropicApiKey,
       model: config.claudeModel,
       temperature: 0.2,
       maxTokens: 1024,
     });
-    chain = prompt.pipe(model).pipe(new StringOutputParser());
+  }
+  // gemini has a free tier, handy for local dev
+  return new ChatGoogleGenerativeAI({
+    apiKey: config.googleApiKey,
+    model: config.geminiModel,
+    temperature: 0.2,
+    maxOutputTokens: 1024,
+  });
+}
+
+// lazy init so the server can boot without an API key
+function getChain() {
+  if (!chain) {
+    chain = prompt.pipe(createModel()).pipe(new StringOutputParser());
   }
   return chain;
 }
