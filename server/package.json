@@ -1,0 +1,26 @@
+{
+  "name": "ai-knowledge-assistant-server",
+  "version": "1.0.0",
+  "description": "RAG pipeline API: document ingestion, Chroma vector search and Claude streaming answers",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "@chroma-core/default-embed": "^0.1.9",
+    "@langchain/anthropic": "^1.6.10",
+    "@langchain/core": "^1.5.6",
+    "@langchain/textsplitters": "^1.0.2",
+    "chromadb": "^3.5.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
