@@ -22,16 +22,17 @@ Model is told to only answer from the given context and to cite `[n]`, so if the
 
 ## Running locally
 
-Need Node 20+, Docker and an Anthropic API key.
+Need Node 20+ and an Anthropic API key.
 
 ```bash
-# vector db
-docker compose up -d
-
-# backend
 cd server
 cp .env.example .env   # put your ANTHROPIC_API_KEY here
 npm install
+
+# terminal 1 - vector db (or `docker compose up -d` if you have docker)
+npm run db             # :8000
+
+# terminal 2 - api
 npm run dev            # :5000
 
 # frontend (another terminal)
